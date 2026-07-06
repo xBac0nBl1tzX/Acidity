@@ -99,7 +99,7 @@ local SidebarPadding = Instance.new("UIPadding")
 SidebarPadding.PaddingTop = UDim.new(0,8)
 SidebarPadding.PaddingLeft = UDim.new(0,8)
 SidebarPadding.PaddingRight = UDim.new(0,8)
-Sidebar.Parent = Sidebar
+Sidebar.Parent = Main
 
 --// Separator
 
