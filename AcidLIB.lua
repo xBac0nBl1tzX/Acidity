@@ -70,7 +70,7 @@ Title.BackgroundTransparency = 1
 Title.Position = UDim2.new(0,12,0,0)
 Title.Size = UDim2.new(1,-150,1,0)
 Title.Font = Enum.Font.GothamBold
-Title.Text = "🧪 Acid Library"
+Title.Text = " Acid Library"
 Title.TextSize = 18
 Title.TextColor3 = Color3.fromRGB(0,255,120)
 Title.TextXAlignment = Enum.TextXAlignment.Left
@@ -99,7 +99,7 @@ local SidebarPadding = Instance.new("UIPadding")
 SidebarPadding.PaddingTop = UDim.new(0,8)
 SidebarPadding.PaddingLeft = UDim.new(0,8)
 SidebarPadding.PaddingRight = UDim.new(0,8)
-SidebarPadding.Parent = Sidebar
+Sidebar.Parent = Sidebar
 
 --// Separator
 
@@ -120,14 +120,7 @@ Content.Size = UDim2.new(1,-172,1,-38)
 Content.BackgroundColor3 = Color3.fromRGB(20,20,20)
 Content.BorderSizePixel = 0
 Content.ClipsDescendants = true
-Content.Parent = Main
-
-local ContentPadding = Instance.new("UIPadding")
-ContentPadding.PaddingTop = UDim.new(0,10)
-ContentPadding.PaddingLeft = UDim.new(0,10)
-ContentPadding.PaddingRight = UDim.new(0,10)
-ContentPadding.PaddingBottom = UDim.new(0,10)
-ContentPadding.Parent = Content
+ContentPadding.Parent = Main
 
 local ContentCorner = Instance.new("UICorner")
 ContentCorner.CornerRadius = UDim.new(0,10)
@@ -141,7 +134,7 @@ Acid.TopBar = TopBar
 Acid.Sidebar = Sidebar
 Acid.Content = Content
 
-print("🧪 Acid Lib Part 1 Loaded")
+print(" Acid Lib Part 1 Loaded")
 
 --// Part 2 - Top Button Animations & Close
 
@@ -415,7 +408,7 @@ Maximize.MouseButton1Click:Connect(function()
 		NormalSize = Main.Size
 		NormalPosition = Main.Position
 
-		Maximize.Text = "❐"
+		Maximize.Text = ""
 
 		TweenService:Create(
 			Main,
@@ -430,7 +423,7 @@ Maximize.MouseButton1Click:Connect(function()
 
 		Maximized = false
 
-		Maximize.Text = "□"
+		Maximize.Text = ""
 
 		TweenService:Create(
 			Main,
@@ -742,28 +735,30 @@ return NewTab
 
 end
 
---// Part 8 - Button
+--// Part 8 - Button (FIXED)
 
 function Tab:CreateButton(Settings)
 
 	local Title = Settings.Title or "Button"
 	local Callback = Settings.Callback or function() end
 
+	--// Button
 	local Button = Instance.new("TextButton")
-    Button.Size = UDim2.new(1, 0, 0, 32)
-    Button.BackgroundColor3 = Color3.fromRGB(30,30,30)
-    Button.BorderSizePixel = 0
-    Button.Text = TabName
-    Button.Font = Enum.Font.GothamBold
-    Button.TextSize = 14
-    Button.TextColor3 = Color3.fromRGB(255,255,255)
-    Button.Parent = Sidebar
+	Button.Size = UDim2.new(1, 0, 0, 38)
+	Button.BackgroundColor3 = Color3.fromRGB(30,30,30)
+	Button.BorderSizePixel = 0
+	Button.Text = Title
+	Button.Font = Enum.Font.GothamBold
+	Button.TextSize = 16
+	Button.TextColor3 = Color3.fromRGB(255,255,255)
+	Button.Parent = self.Page
 
 	local Corner = Instance.new("UICorner")
 	Corner.CornerRadius = UDim.new(0,8)
 	Corner.Parent = Button
 
 	local Scale = Instance.new("UIScale")
+	Scale.Scale = 1
 	Scale.Parent = Button
 
 	local Stroke = Instance.new("UIStroke")
@@ -777,8 +772,8 @@ function Tab:CreateButton(Settings)
 	local HoverInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
 	local ClickInfo = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
+	--// Hover
 	Button.MouseEnter:Connect(function()
-
 		TweenService:Create(Button, HoverInfo, {
 			BackgroundColor3 = Color3.fromRGB(40,40,40)
 		}):Play()
@@ -791,11 +786,10 @@ function Tab:CreateButton(Settings)
 			Transparency = 0,
 			Thickness = 1.5
 		}):Play()
-
 	end)
 
+	--// Leave
 	Button.MouseLeave:Connect(function()
-
 		TweenService:Create(Button, HoverInfo, {
 			BackgroundColor3 = Color3.fromRGB(30,30,30)
 		}):Play()
@@ -808,31 +802,27 @@ function Tab:CreateButton(Settings)
 			Transparency = 1,
 			Thickness = 0
 		}):Play()
-
 	end)
 
+	--// Click
 	Button.MouseButton1Down:Connect(function()
 
-		local Down = TweenService:Create(Scale, ClickInfo, {
-			Scale = 0.95
-		})
-
-		local Up = TweenService:Create(Scale, ClickInfo, {
-			Scale = 1.03
-		})
+		local Down = TweenService:Create(Scale, ClickInfo, {Scale = 0.95})
+		local Up = TweenService:Create(Scale, ClickInfo, {Scale = 1.03})
 
 		Down:Play()
 		Down.Completed:Wait()
 		Up:Play()
 
-		pcall(function()
-			Callback()
+		--// Safe callback
+		task.spawn(function()
+			pcall(function()
+				Callback()
+			end)
 		end)
-
 	end)
 
 	return Button
-
 end
 
 --// Part 9 - Toggle
@@ -1068,7 +1058,7 @@ function Tab:CreateDropdown(Settings)
 	Value.Position = UDim2.new(0.4,0,0,0)
 	Value.Size = UDim2.new(0.6,-12,1,0)
 	Value.Font = Enum.Font.Gotham
-	Value.Text = Selected .. " ▼"
+	Value.Text = Selected .. " "
 	Value.TextSize = 14
 	Value.TextColor3 = Color3.fromRGB(200,200,200)
 	Value.TextXAlignment = Enum.TextXAlignment.Right
@@ -1107,7 +1097,7 @@ function Tab:CreateDropdown(Settings)
 	Button.MouseButton1Click:Connect(function()
 		Open = not Open
 		UpdateSize()
-		Value.Text = Selected .. (Open and " ▲" or " ▼")
+		Value.Text = Selected .. (Open and " " or " ")
 	end)
 
 	for _, option in ipairs(Options) do
@@ -1129,7 +1119,7 @@ function Tab:CreateDropdown(Settings)
 		Opt.MouseButton1Click:Connect(function()
 
 			Selected = option
-			Value.Text = Selected .. " ▼"
+			Value.Text = Selected .. " "
 
 			Open = false
 			UpdateSize()
