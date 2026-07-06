@@ -99,7 +99,7 @@ local SidebarPadding = Instance.new("UIPadding")
 SidebarPadding.PaddingTop = UDim.new(0,8)
 SidebarPadding.PaddingLeft = UDim.new(0,8)
 SidebarPadding.PaddingRight = UDim.new(0,8)
-Sidebar.Parent = Main
+SidebarPadding.Parent = Sidebar
 
 --// Separator
 
@@ -120,7 +120,14 @@ Content.Size = UDim2.new(1,-172,1,-38)
 Content.BackgroundColor3 = Color3.fromRGB(20,20,20)
 Content.BorderSizePixel = 0
 Content.ClipsDescendants = true
-ContentPadding.Parent = Main
+Content.Parent = Main
+
+local ContentPadding = Instance.new("UIPadding")
+ContentPadding.PaddingTop = UDim.new(0,10)
+ContentPadding.PaddingLeft = UDim.new(0,10)
+ContentPadding.PaddingRight = UDim.new(0,10)
+ContentPadding.PaddingBottom = UDim.new(0,10)
+ContentPadding.Parent = Content
 
 local ContentCorner = Instance.new("UICorner")
 ContentCorner.CornerRadius = UDim.new(0,10)
@@ -743,14 +750,14 @@ function Tab:CreateButton(Settings)
 	local Callback = Settings.Callback or function() end
 
 	local Button = Instance.new("TextButton")
-	Button.Size = UDim2.new(1,0,0,38)
-	Button.BackgroundColor3 = Color3.fromRGB(30,30,30)
-	Button.BorderSizePixel = 0
-	Button.Text = Title
-	Button.Font = Enum.Font.GothamBold
-	Button.TextSize = 16
-	Button.TextColor3 = Color3.fromRGB(255,255,255)
-	Button.Parent = self.Page
+    Button.Size = UDim2.new(1, 0, 0, 32)
+    Button.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    Button.BorderSizePixel = 0
+    Button.Text = TabName
+    Button.Font = Enum.Font.GothamBold
+    Button.TextSize = 14
+    Button.TextColor3 = Color3.fromRGB(255,255,255)
+    Button.Parent = Sidebar
 
 	local Corner = Instance.new("UICorner")
 	Corner.CornerRadius = UDim.new(0,8)
